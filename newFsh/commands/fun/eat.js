@@ -5,7 +5,7 @@ module.exports = {
   slash: true,
   category: "fun",
 
-  async execute(interaction, arguments, fsh) {
+  async execute(interaction, args, fsh) {
     let inner = fsh.getInnerLocale(interaction);
     interaction.reply(inner[Math.floor(Math.random() * 9).toString()]);
   }

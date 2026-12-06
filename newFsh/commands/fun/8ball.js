@@ -1,5 +1,3 @@
-const Discord = require("discord.js");
-
 module.exports = {
   name: '8ball',
   slash: true,
@@ -11,7 +9,7 @@ module.exports = {
   }],
   category: 'fun',
 
-  async execute(interaction, arguments, fsh) {
+  async execute(interaction, args, fsh) {
     let inner = fsh.getInnerLocale(interaction);
     interaction.reply(`:8ball: ${inner[Math.floor(Math.random() * 16)]}`);
   }

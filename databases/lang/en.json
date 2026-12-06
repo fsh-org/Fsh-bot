@@ -221,6 +221,36 @@
         "fail": "Could not find page"
       }
     },
+    "convert": {
+      "name": "convert",
+      "info": "Encode & Decode from various formats like binary, hex, base64...",
+      "params": {
+        "text": {
+          "name": "text",
+          "info": "The input text"
+        },
+        "type": {
+          "name": "type",
+          "info": "What action to perform",
+          "choices": {
+            "Encode": "Encode",
+            "Decode": "Decode"
+          }
+        },
+        "with": {
+          "name": "with",
+          "info": "What system to use",
+          "choices": {
+            "Binary": "Binary",
+            "Hexadecimal": "Hexadecimal",
+            "Base64": "Base64"
+          }
+        }
+      },
+      "inner": {
+        "result": "Result"
+      }
+    },
     "math": {
       "name": "math",
       "info": "Resolve a math expression",

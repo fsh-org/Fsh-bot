@@ -1,4 +1,4 @@
-const Discord = require("discord.js");
+const Discord = require('discord.js');
 
 module.exports = {
   name: 'nasa',
@@ -12,9 +12,9 @@ module.exports = {
   }],
   category: 'fun',
 
-  async execute(interaction, arguments, fsh) {
+  async execute(interaction, args, fsh) {
     let inner = fsh.getInnerLocale(interaction);
-    let data = await fetch(`https://images-api.nasa.gov/search?q=${encodeURIComponent(arguments.query)}&page=1&media_type=image&year_start=1920&year_end=2100`);
+    let data = await fetch(`https://images-api.nasa.gov/search?q=${encodeURIComponent(args.query)}&page=1&media_type=image&year_start=1920&year_end=2100`);
     data = await data.json();
 
     if (!(data&&data.collection.items.length)) {

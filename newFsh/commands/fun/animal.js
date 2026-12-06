@@ -1,4 +1,4 @@
-const Discord = require("discord.js");
+const Discord = require('discord.js');
 
 module.exports = {
   name: 'animal',
@@ -21,9 +21,9 @@ module.exports = {
   }],
   category: 'fun',
 
-  async execute(interaction, arguments, fsh) {
+  async execute(interaction, args, fsh) {
     let inner = fsh.getInnerLocale(interaction);
-    let tu = await fetch(`https://api.fsh.plus/animal?animal=${arguments.animal}`);
+    let tu = await fetch(`https://api.fsh.plus/animal?animal=${args.animal}`);
     tu = await tu.json();
     if (tu.error||!tu.image) {
       interaction.reply({ content: inner.notfound, flags: Discord.MessageFlags.Ephemeral });
@@ -31,18 +31,16 @@ module.exports = {
     }
 
     let embed = new Discord.EmbedBuilder()
-      .setTitle(`${inner.animal} ${inner[arguments.animal]}`)
+      .setTitle(`${inner.animal} ${inner[args.animal]}`)
       .setFooter({ text: `V${fsh.version}` })
       .setTimestamp(new Date())
       .setColor('#888888')
       .setAuthor({
         name: interaction.member.user.username,
-        iconURL: interaction.member.user.displayAvatarURL({ format: "png" })
+        iconURL: interaction.member.user.displayAvatarURL({ format: 'png' })
       })
       .setImage(tu.image);
 
-    interaction.reply({
-      embeds: [embed]
-    });
+    interaction.reply({ embeds: [embed] });
   }
 };

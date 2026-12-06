@@ -7,7 +7,7 @@ module.exports = {
   info: "Info on command",
   category: "hidden",
 
-  async execute(message, arguments, fsh) {
+  async execute(message, args, fsh) {
     
   }
 };

@@ -1,7 +1,7 @@
-const Discord = require("discord.js");
+const Discord = require('discord.js');
 
 module.exports = {
-  name: "gcomplete",
+  name: 'gcomplete',
   slash: true,
   params: [{
     name: 'query',
@@ -10,26 +10,24 @@ module.exports = {
     max: 100,
     required: true
   }],
-  category: "fun",
+  category: 'fun',
 
-  async execute(interaction, arguments, fsh) {
+  async execute(interaction, args, fsh) {
     let inner = fsh.getInnerLocale(interaction);
-    let data = await fetch(`https://suggestqueries.google.com/complete/search?client=firefox&q=${arguments['query']}`);
+    let data = await fetch(`https://suggestqueries.google.com/complete/search?client=firefox&q=${args.query}`);
     data = await data.json();
 
     var embed = new Discord.EmbedBuilder()
-      .setTitle(`${fsh.emojis.google} ${inner.title} "${arguments['query']}"`)
-      .setDescription('1. '+data[1].join("\n2. "))
+      .setTitle(`${fsh.emojis.google} ${inner.title} "${args.query}"`)
+      .setDescription('1. '+data[1].join('\n2. '))
       .setTimestamp()
       .setFooter({ text: `V${fsh.version}` })
       .setAuthor({
         name: interaction.user.username,
-        iconURL: interaction.user.displayAvatarURL({ format: "png" }),
+        iconURL: interaction.user.displayAvatarURL({ format: 'png' }),
       })
-      .setColor("#888888");
+      .setColor('#888888');
 
-    interaction.reply({
-      embeds: [embed]
-    });
+    interaction.reply({ embeds: [embed] });
   }
 };

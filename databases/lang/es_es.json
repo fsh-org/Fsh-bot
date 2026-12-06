@@ -221,6 +221,36 @@
         "fail": "No se pudo encontrar la página"
       }
     },
+    "convert": {
+      "name": "convertir",
+      "info": "Codifica y Decodifica de varios fomatos, como binario, hex, base64...",
+      "params": {
+        "text": {
+          "name": "texto",
+          "info": "El texto de entrada"
+        },
+        "type": {
+          "name": "tipo",
+          "info": "Acción a realizar",
+          "choices": {
+            "Encode": "Codificar",
+            "Decode": "Decodificar"
+          }
+        },
+        "with": {
+          "name": "con",
+          "info": "Sistema a utilizar",
+          "choices": {
+            "Binary": "Binario",
+            "Hexadecimal": "Hexadecimal",
+            "Base64": "Base64"
+          }
+        }
+      },
+      "inner": {
+        "result": "Resultado"
+      }
+    },
     "math": {
       "name": "mate",
       "info": "Resuelve una expresion matematica",

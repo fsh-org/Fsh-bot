@@ -1,4 +1,4 @@
-const Discord = require("discord.js");
+const Discord = require('discord.js');
 
 module.exports = {
   name: 'sam',
@@ -12,8 +12,8 @@ module.exports = {
   }],
   category: 'fun',
 
-  async execute(interaction, arguments, fsh) {
-    let letext = await fetch(`https://api.fsh.plus/filter?text=${encodeURIComponent(arguments.text)}&char=*`);
+  async execute(interaction, args, fsh) {
+    let letext = await fetch(`https://api.fsh.plus/filter?text=${encodeURIComponent(args.text)}&char=*`);
     letext = await letext.json();
 
     let data = await fetch('https://api.fsh.plus/sam?text='+letext.censor);
@@ -32,8 +32,6 @@ module.exports = {
 
     const attachment = new Discord.AttachmentBuilder(Buffer.from(byteArray), {name: 'sam.wav'});
 
-    interaction.reply({
-      files: [attachment]
-    });
+    interaction.reply({ files: [attachment] });
   }
 };

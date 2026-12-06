@@ -1,14 +1,14 @@
-const Discord = require("discord.js");
+const Discord = require('discord.js');
 
 module.exports = {
-  name: "meme",
+  name: 'meme',
   slash: true,
-  category: "fun",
+  category: 'fun',
 
-  async execute(interaction, arguments, fsh) {
+  async execute(interaction, args, fsh) {
     let inner = fsh.getInnerLocale(interaction);
 
-    let img = await fetch("https://api.fsh.plus/meme");
+    let img = await fetch('https://api.fsh.plus/meme');
     img = await img.json();
 
     let embed = new Discord.EmbedBuilder()
@@ -16,7 +16,7 @@ module.exports = {
       .setDescription(inner.desc)
       .setTimestamp()
       .setFooter({ text: `V${fsh.version}` })
-      .setColor("#888888")
+      .setColor('#888888')
       .setImage(img.link);
 
     interaction.reply({

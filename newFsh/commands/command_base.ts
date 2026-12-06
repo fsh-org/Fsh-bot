@@ -20,10 +20,10 @@ module.exports = {
   category: "hidden",
 
   /* function that runs when command is recived */
-  async execute(message, arguments, fsh) {
+  async execute(message, args, fsh) {
     /*
         message - message object {content, channel, author, ect...}
-        arguments2 - command arguments [arg1, arg2, ect...]
+        args - command arguments [arg1, arg2, ect...]
         fsh - object {client, database, version, devIds}
     */
     // Do stuff here
