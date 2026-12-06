@@ -1,3 +1,5 @@
+const Discord = require('discord.js');
+
 module.exports = {
   name: 'convert',
   slash: true,
@@ -30,17 +32,20 @@ module.exports = {
   ],
   category: 'utility',
 
-  async execute(message, args, fsh) {
+  async execute(interaction, args, fsh) {
     let inner = fsh.getInnerLocale(interaction);
     try {
       let data = await fetch(`https://api.fsh.plus/${args.with}?type=${args.type}&text=${encodeURIComponent(args.text)}`);
       data = await data.json();
     } catch (err) {
-      message.reply('could not convert');
+      interaction.reply({
+        content: 'could not convert',
+        flags: Discord.MessageFlags.Ephemeral
+      });
       return;
     }
 
-    message.channel.send(`**${inner.result}}**:
+    interaction.channel.send(`**${inner.result}}**:
 \`\`\`
 ${data.text || data.msg}
 \`\`\``)
