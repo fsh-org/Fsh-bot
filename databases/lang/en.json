@@ -248,6 +248,7 @@
         }
       },
       "inner": {
+        "error": "could not convert",
         "result": "Result"
       }
     },

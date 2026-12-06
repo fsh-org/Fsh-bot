@@ -34,18 +34,19 @@ module.exports = {
 
   async execute(interaction, args, fsh) {
     let inner = fsh.getInnerLocale(interaction);
+    let data;
     try {
-      let data = await fetch(`https://api.fsh.plus/${args.with}?type=${args.type}&text=${encodeURIComponent(args.text)}`);
+      data = await fetch(`https://api.fsh.plus/${args.with}?type=${args.type}&text=${encodeURIComponent(args.text)}`);
       data = await data.json();
     } catch (err) {
       interaction.reply({
-        content: 'could not convert',
+        content: inner.error,
         flags: Discord.MessageFlags.Ephemeral
       });
       return;
     }
 
-    interaction.channel.send(`**${inner.result}}**:
+    interaction.reply(`**${inner.result}**:
 \`\`\`
 ${data.text || data.msg}
 \`\`\``)
